@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://m5mu1nvhuxyq"]
+
+[ext_resource type="Script" uid="uid://i2iu3aicw0xp" path="res://scripts/Main.gd" id="1_main"]
+[ext_resource type="Script" uid="uid://dhruudpnyikr7" path="res://scripts/LakeEnvironment.gd" id="2_lake"]
+[ext_resource type="Script" uid="uid://cax2rop85l8f1" path="res://scripts/BoatAndRod.gd" id="3_boat"]
+[ext_resource type="Script" uid="uid://b82mifwjp0doc" path="res://scripts/Lure.gd" id="4_lure"]
+[ext_resource type="Script" uid="uid://bd4m1s4wng1x7" path="res://scripts/BassFish.gd" id="5_bass"]
+[ext_resource type="Script" uid="uid://d3xapibqerfjc" path="res://scripts/WaterEffects.gd" id="6_fx"]
+[ext_resource type="Script" uid="uid://dgce6qdcb375w" path="res://scripts/AudioManager.gd" id="7_audio"]
+[ext_resource type="Script" uid="uid://cq1731u27hved" path="res://scripts/UIManager.gd" id="8_ui"]
+[ext_resource type="Script" uid="uid://dwmq1wmsrplsx" path="res://scripts/FishingCamera.gd" id="9_cam"]
+[ext_resource type="Script" uid="uid://cgf1r81wh44hr" path="res://scripts/PS1PostProcess.gd" id="10_ps1"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_golden"]
+sky_top_color = Color(0.13, 0.48, 0.88, 1)
+sky_horizon_color = Color(0.76, 0.88, 0.96, 1)
+sky_curve = 0.14
+ground_bottom_color = Color(0.11, 0.33, 0.43, 1)
+ground_horizon_color = Color(0.68, 0.83, 0.91, 1)
+sun_angle_max = 16.0
+sun_curve = 0.09
+
+[sub_resource type="Sky" id="Sky_golden"]
+sky_material = SubResource("ProceduralSkyMaterial_golden")
+
+[sub_resource type="Environment" id="Environment_golden"]
+background_mode = 2
+sky = SubResource("Sky_golden")
+ambient_light_source = 3
+ambient_light_color = Color(0.95, 0.96, 1, 1)
+ambient_light_energy = 0.72
+tonemap_mode = 3
+tonemap_exposure = 1.06
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.76, 0.88, 0.96, 1)
+fog_density = 0.012
+fog_aerial_perspective = 0.65
+fog_sky_affect = 0.35
+fog_depth_begin = 28.0
+fog_depth_end = 135.0
+adjustment_enabled = true
+adjustment_brightness = 1.03
+adjustment_contrast = 1.12
+adjustment_saturation = 1.18
+
+[node name="Main" type="Node3D" unique_id=1663724237]
+script = ExtResource("1_main")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=46254026]
+environment = SubResource("Environment_golden")
+
+[node name="SunLight" type="DirectionalLight3D" parent="." unique_id=2004574276]
+transform = Transform3D(0.866025, 0.211309, -0.453154, 0, 0.906308, 0.422618, 0.5, -0.365998, 0.784886, -28, 18, -48)
+light_color = Color(1, 0.91, 0.75, 1)
+light_energy = 2.0
+shadow_enabled = true
+shadow_bias = 0.04
+shadow_normal_bias = 1.5
+shadow_blur = 1.2
+directional_shadow_blend_splits = true
+directional_shadow_max_distance = 120.0
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1208132219]
+transform = Transform3D(1, 0, 0, 0, 0.985, 0.174, 0, -0.174, 0.985, 0, 3.15, 5.1)
+fov = 52.0
+far = 260.0
+script = ExtResource("9_cam")
+
+[node name="LakeEnvironment" type="Node3D" parent="." unique_id=1421394180]
+script = ExtResource("2_lake")
+
+[node name="BoatAndRod" type="Node3D" parent="." unique_id=342652649]
+script = ExtResource("3_boat")
+
+[node name="Lure" type="Node3D" parent="." unique_id=1941488687]
+script = ExtResource("4_lure")
+
+[node name="BassFish" type="Node3D" parent="." unique_id=1672054243]
+script = ExtResource("5_bass")
+
+[node name="WaterEffects" type="Node3D" parent="." unique_id=1098217527]
+script = ExtResource("6_fx")
+
+[node name="AudioManager" type="Node" parent="." unique_id=2077491150]
+script = ExtResource("7_audio")
+
+[node name="PS1PostProcess" type="CanvasLayer" parent="." unique_id=1557357898]
+script = ExtResource("10_ps1")
+
+[node name="UIManager" type="CanvasLayer" parent="." unique_id=1072392412]
+layer = 10
+script = ExtResource("8_ui")

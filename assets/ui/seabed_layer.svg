@@ -1,0 +1,17 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="68" height="280" viewBox="0 0 68 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Seabed Layer" clip-path="url(#clip0_0_9)">
+<path id="Vector" d="M0 14L14 6L28 16L44 10L58 20L68 14V280H0V14Z" fill="url(#paint0_linear_0_9)"/>
+<path id="Vector_2" d="M0 14L14 6L28 16L44 10L58 20L68 14" stroke-width="3" stroke="#B07A35"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_9" x1="0" y1="6" x2="0" y2="280" gradientUnits="userSpaceOnUse">
+<stop stop-color="#8A5A1E"/>
+<stop offset="0.18" stop-color="#6E4312"/>
+<stop offset="0.65" stop-color="#522E09"/>
+<stop offset="1" stop-color="#361B04"/>
+</linearGradient>
+<clipPath id="clip0_0_9">
+<rect width="68" height="280" fill="white"/>
+</clipPath>
+</defs>
+</svg>

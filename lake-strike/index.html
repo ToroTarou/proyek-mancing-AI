@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Lake Strike — 3D Bass Fishing</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div id="canvas-container"></div>
+
+    <div id="ui-layer">
+      <!-- Top Bar (Always accessible during gameplay & title) -->
+      <div class="top-bar">
+        <div class="zone-badge hidden" id="zone-badge">
+          <span class="zone-dot" id="zone-dot"></span>
+          <span id="zone-name">Lily Pads</span>
+        </div>
+        <div class="top-actions">
+          <button class="icon-btn" id="btn-trophy" title="Trophy Log" aria-label="Trophy Log">
+            <span class="btn-icon">🏆</span>
+            <span class="btn-label">Trophy Log</span>
+            <span class="trophy-count" id="trophy-count">0</span>
+          </button>
+          <button class="icon-btn" id="btn-mute" title="Toggle Audio" aria-label="Toggle Audio">
+            <span class="btn-icon" id="mute-icon">🔊</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Title Screen -->
+      <div class="screen-overlay" id="title-screen">
+        <div class="title-card">
+          <div class="title-eyebrow">3D ARCADE BASS FISHING</div>
+          <h1 class="game-title">LAKE STRIKE</h1>
+          <p class="title-subtitle">
+            Cast into golden-hour hotspots, work your lure, and battle leaping trophy bass.
+          </p>
+          <button class="primary-btn" id="btn-start">START FISHING</button>
+          <div class="controls-hint">
+            <span><strong>A / D</strong> or <strong>Mouse / Drag</strong> to Aim</span>
+            <span><strong>Space / Click / Hold</strong> to Cast &amp; Reel</span>
+            <span><strong>1 / 2</strong> to Switch Lure</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gameplay HUD -->
+      <div class="hud-layer hidden" id="gameplay-hud">
+        <!-- Lure Selector (Bottom Left) -->
+        <div class="lure-selector" id="lure-selector">
+          <button class="lure-btn active" data-lure="popper" id="lure-popper">
+            <span class="lure-key">1</span>
+            <span class="lure-info">
+              <strong>Topwater Popper</strong>
+              <small>Floats • Best at Lily Pads</small>
+            </span>
+          </button>
+          <button class="lure-btn" data-lure="crankbait" id="lure-crankbait">
+            <span class="lure-key">2</span>
+            <span class="lure-info">
+              <strong>Crankbait</strong>
+              <small>Dives • Best at Log &amp; Deep</small>
+            </span>
+          </button>
+        </div>
+
+        <!-- Aim & Power Meter (Right side) -->
+        <div class="power-panel hidden" id="power-panel">
+          <div class="power-label">POWER</div>
+          <div class="power-track">
+            <div class="power-sweetspot"></div>
+            <div class="power-fill" id="power-fill"></div>
+          </div>
+          <div class="power-value" id="power-value">0%</div>
+        </div>
+
+        <!-- Prompt Pill (Bottom Center for Aim / Retrieve) -->
+        <div class="prompt-pill hidden" id="prompt-pill">
+          <span id="prompt-text">A/D or Move to Aim • Hold SPACE / CLICK to Cast</span>
+        </div>
+
+        <!-- Distance Chip (Retrieve / Fight) -->
+        <div class="distance-chip hidden" id="distance-chip">
+          <span class="distance-label">LINE OUT</span>
+          <span class="distance-value" id="distance-value">0.0 m</span>
+        </div>
+
+        <!-- Strike Banner -->
+        <div class="strike-banner hidden" id="strike-banner">
+          <div class="strike-text">STRIKE!</div>
+          <div class="strike-sub">PRESS NOW!</div>
+          <div class="strike-timer-track">
+            <div class="strike-timer-fill" id="strike-timer-fill"></div>
+          </div>
+        </div>
+
+        <!-- Fight HUD (Bottom Center) -->
+        <div class="fight-hud hidden" id="fight-hud">
+          <div class="fish-status-row">
+            <span class="fish-state-badge" id="fish-state-badge">REEL IN!</span>
+            <span class="fight-distance" id="fight-distance">18.0 m</span>
+          </div>
+          <div class="tension-wrapper">
+            <div class="tension-zones">
+              <div class="zone-slack"></div>
+              <div class="zone-safe"></div>
+              <div class="zone-warn"></div>
+              <div class="zone-danger"></div>
+            </div>
+            <div class="tension-fill" id="tension-fill"></div>
+            <div class="tension-needle" id="tension-needle"></div>
+          </div>
+          <div class="tension-labels">
+            <span>SLACK</span>
+            <span id="tension-hint">HOLD TO REEL</span>
+            <span>SNAP!</span>
+          </div>
+        </div>
+
+        <!-- Toast / Feedback Banner (Line Snap, Escaped, Missed Strike) -->
+        <div class="toast-banner hidden" id="toast-banner">
+          <div class="toast-title" id="toast-title">LINE SNAPPED!</div>
+          <div class="toast-sub" id="toast-sub">Too much tension on the line.</div>
+        </div>
+      </div>
+
+      <!-- Catch Reveal Modal (Right side so 3D fish stays visible on left/center) -->
+      <div class="catch-modal hidden" id="catch-modal">
+        <div class="catch-card">
+          <div class="catch-badges">
+            <span class="species-tier-badge" id="catch-tier">COMMON</span>
+            <span class="new-record-badge hidden" id="catch-new-record">★ NEW RECORD!</span>
+          </div>
+          <h2 class="catch-species" id="catch-species">Largemouth Bass</h2>
+          <p class="catch-zone" id="catch-zone">Caught at Lily Pads</p>
+
+          <div class="catch-stats">
+            <div class="stat-box">
+              <span class="stat-label">WEIGHT</span>
+              <span class="stat-value" id="catch-weight">3.42 kg</span>
+              <span class="stat-sub" id="catch-weight-lbs">7.54 lbs</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">LENGTH</span>
+              <span class="stat-value" id="catch-length">54 cm</span>
+              <span class="stat-sub" id="catch-best">Best: 3.42 kg</span>
+            </div>
+          </div>
+
+          <button class="primary-btn full-width" id="btn-keep">KEEP &amp; CONTINUE</button>
+        </div>
+      </div>
+
+      <!-- Trophy Log Modal -->
+      <div class="modal-backdrop hidden" id="trophy-modal">
+        <div class="trophy-dialog">
+          <div class="trophy-header">
+            <div>
+              <h2>🏆 Trophy Log</h2>
+              <p class="trophy-summary" id="trophy-summary">Total Caught: 0</p>
+            </div>
+            <button class="close-btn" id="btn-close-trophy" aria-label="Close">✕</button>
+          </div>
+          <div class="trophy-list" id="trophy-list"></div>
+          <div class="trophy-footer">
+            <button class="secondary-btn" id="btn-reset-trophy">Reset Records</button>
+            <button class="primary-btn small" id="btn-done-trophy">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

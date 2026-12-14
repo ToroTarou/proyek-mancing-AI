@@ -1,0 +1,8 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="48" height="24" viewBox="0 0 48 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Lure Depth Indicator">
+<path id="Vector" d="M24 20C33.9411 20 42 16.4183 42 12C42 7.58172 33.9411 4 24 4C14.0589 4 6 7.58172 6 12C6 16.4183 14.0589 20 24 20Z" fill="#F2F7FA" stroke-width="2.5" stroke="#18222B"/>
+<path id="Vector_2" d="M12 10C18 6 30 6 36 10L34 14C28 11 20 11 14 14L12 10Z" fill="#E62B2B"/>
+<path id="Vector_3" d="M15 14.2C16.215 14.2 17.2 13.215 17.2 12C17.2 10.785 16.215 9.8 15 9.8C13.785 9.8 12.8 10.785 12.8 12C12.8 13.215 13.785 14.2 15 14.2Z" fill="#18222B"/>
+<path id="Vector_4" d="M40 12L46 7V17L40 12Z" fill="#D5E3EC" stroke-width="1.5" stroke="#18222B"/>
+</g>
+</svg>
